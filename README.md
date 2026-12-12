@@ -56,16 +56,16 @@ cd Currency_Coverter_-with_api-
 flutter pub get
 ```
 
-### API Key
+### Run with your App ID
 
-The App ID is set in the request URLs in `lib/function_fetch_and_convert/functions_for_fetch.dart`. Replace the `app_id=` value with your own App ID:
-
-```dart
-'https://openexchangerates.org/api/latest.json?app_id=YOUR_APP_ID&base=USD...'
-```
-
-### Run
+The App ID is passed at build time, so it's never stored in the code:
 
 ```bash
-flutter run
+flutter run --dart-define=OXR_APP_ID=your_app_id
+```
+
+For a release build:
+
+```bash
+flutter build apk --dart-define=OXR_APP_ID=your_app_id
 ```
