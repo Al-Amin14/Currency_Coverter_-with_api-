@@ -1,16 +1,71 @@
-# currency_convert_api
+# Currency Converter (with API)
 
-A new Flutter project.
+A **Flutter** currency converter that uses live exchange rates from the [Open Exchange Rates](https://openexchangerates.org/) API. It converts from USD to any currency, and between any two currencies.
+
+## Features
+
+- Live exchange rates with USD as the base currency
+- Full list of world currencies loaded from the API
+- **USD → Any currency** converter
+- **Any → Any currency** converter (cross-rate calculation)
+- Currency pickers with dropdowns
+- Results rounded to 2 decimal places
+
+## How Conversion Works
+
+All rates come back relative to USD.
+
+- **USD → currency:** `amount × rate[currency]`
+- **Currency A → Currency B:** `amount ÷ rate[A] × rate[B]`
+
+## Tech Stack
+
+- Flutter / Dart (SDK >= 3.4.3)
+- [`http`](https://pub.dev/packages/http)
+- Open Exchange Rates API (`latest.json`, `currencies.json`)
+
+## Project Structure
+
+```
+lib/
+├── function_fetch_and_convert/
+│   └── functions_for_fetch.dart   # API calls and conversion functions
+├── models/
+│   ├── fetching_chracters.dart    # Latest rates model
+│   └── fetching_currencys.dart    # Currency list model
+├── screen/
+│   ├── homepage.dart              # Home screen
+│   ├── ucdtoany.dart              # USD → any converter
+│   └── anytoany.dart              # Any → any converter
+└── main.dart
+```
 
 ## Getting Started
 
-This project is a starting point for a Flutter application.
+### Prerequisites
 
-A few resources to get you started if this is your first Flutter project:
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
+- An emulator or a physical device
+- A free App ID from [openexchangerates.org](https://openexchangerates.org/signup/free)
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+### Installation
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+git clone https://github.com/Al-Amin14/Currency_Coverter_-with_api-.git
+cd Currency_Coverter_-with_api-
+flutter pub get
+```
+
+### API Key
+
+The App ID is set in the request URLs in `lib/function_fetch_and_convert/functions_for_fetch.dart`. Replace the `app_id=` value with your own App ID:
+
+```dart
+'https://openexchangerates.org/api/latest.json?app_id=YOUR_APP_ID&base=USD...'
+```
+
+### Run
+
+```bash
+flutter run
+```
